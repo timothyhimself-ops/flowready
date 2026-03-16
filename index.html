@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowReady — Plug-in automations for solopreneurs</title>
+  <meta name="description" content="Stop doing things manually. FlowReady delivers ready-to-run n8n automations for solopreneurs. Plug in, turn on, move on." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface2: #1f1f1f;
+      --border: #2a2a2a;
+      --text: #f0f0f0;
+      --muted: #888;
+      --accent: #6ee7b7;
+      --accent2: #34d399;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 6%;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: 0.875rem; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #0d0d0d;
+    }
+    .btn-accent:hover { background: var(--accent2); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+    /* HERO */
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 6rem 6% 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(110, 231, 183, 0.1);
+      border: 1px solid rgba(110, 231, 183, 0.25);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn { padding: 0.75rem 1.75rem; font-size: 0.95rem; }
+
+    /* LOGOS / TRUST */
+    .trust {
+      text-align: center;
+      padding: 2.5rem 6%;
+      border-bottom: 1px solid var(--border);
+    }
+    .trust p { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
+    .trust-logos { display: flex; justify-content: center; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+    .trust-logos span { font-size: 0.85rem; font-weight: 500; color: #444; }
+
+    /* HOW IT WORKS */
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem 6%;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.875rem; color: var(--muted); }
+
+    /* PRODUCTS */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+    .product-card:hover { border-color: #444; }
+    .product-card.featured { border-color: var(--accent); }
+
+    .product-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .product-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.3; }
+    .product-card p { font-size: 0.85rem; color: var(--muted); flex: 1; margin-bottom: 1.5rem; }
+
+    .product-includes {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+    .product-includes li {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .product-includes li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 0.4rem;
+    }
+
+    /* PROBLEMS */
+    .problems {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .problems-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem 6%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .problems-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .before-list, .after-list {
+      list-style: none;
+    }
+
+    .before-list li, .after-list li {
+      padding: 0.6rem 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .before-list li::before { content: "✗"; color: #f87171; font-weight: 700; }
+    .after-list li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+
+    .before-list li { color: var(--muted); }
+    .after-list li { color: var(--text); }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 1px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .faq-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .faq-item p { font-size: 0.875rem; color: var(--muted); }
+
+    /* CTA FOOTER */
+    .cta-section {
+      text-align: center;
+      padding: 6rem 6%;
+      background: linear-gradient(180deg, var(--bg) 0%, rgba(110,231,183,0.04) 100%);
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p { color: var(--muted); margin-bottom: 2rem; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 6%;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">Flow<span>Ready</span></a>
+    <div class="nav-links">
+      <a href="#workflows">Workflows</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#workflows" class="btn btn-accent">Browse workflows</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">⚡ Ready-to-run automations</div>
+    <h1>Stop doing manually<br/>what a workflow<br/>can do <em>forever</em></h1>
+    <p class="hero-sub">FlowReady delivers plug-in n8n automations for solopreneurs. Download, import, switch on. Done in under 30 minutes.</p>
+    <div class="hero-actions">
+      <a href="#workflows" class="btn btn-accent">See the workflows →</a>
+      <a href="#how" class="btn btn-ghost">How it works</a>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <p>Built for tools you already use</p>
+    <div class="trust-logos">
+      <span>n8n</span>
+      <span>Notion</span>
+      <span>Gmail</span>
+      <span>Slack</span>
+      <span>Airtable</span>
+      <span>Typeform</span>
+      <span>Stripe</span>
+    </div>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <div class="problems">
+    <div class="problems-inner">
+      <div>
+        <div class="section-label">Before FlowReady</div>
+        <h2 class="section-title" style="margin-bottom:1.5rem">You're doing it by hand</h2>
+        <ul class="before-list">
+          <li>Manually sending welcome emails to every new client</li>
+          <li>Copying data between forms, spreadsheets, and Notion</li>
+          <li>Chasing leads with follow-ups written from scratch</li>
+          <li>Losing hours to tasks that repeat every single week</li>
+          <li>Paying a VA just to move information around</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label">After FlowReady</div>
+        <h2 class="section-title" style="margin-bottom:1.5rem">It runs while you're off</h2>
+        <ul class="after-list">
+          <li>New clients get onboarded automatically, every time</li>
+          <li>Data flows between your tools with zero manual input</li>
+          <li>Leads get followed up while you're focused on real work</li>
+          <li>Repetitive tasks are gone — permanently</li>
+          <li>Your setup cost €39. One time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Set up in under 30 minutes</h2>
+    <p class="section-sub">No coding. No agency. No waiting. Just download, import into n8n, and connect your tools.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Pick your workflow</h3>
+        <p>Choose the automation that solves your most painful manual task. Each one targets a specific problem.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Download & import</h3>
+        <p>You get a ready-to-import JSON file. Open n8n, click Import, paste it in. That's the whole technical part.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Connect your tools</h3>
+        <p>Follow the step-by-step setup guide included. Connect your accounts, test once, and you're done.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Turn it on. Walk away.</h3>
+        <p>The workflow runs on its own from now on. No maintenance, no babysitting. It just works.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOWS -->
+  <section class="section" id="workflows" style="padding-top:0">
+    <div class="section-label">Workflows</div>
+    <h2 class="section-title">Pick your first automation</h2>
+    <p class="section-sub">Each workflow comes with full setup documentation and a 30-day money-back guarantee.</p>
+    <div class="products-grid">
+
+      <div class="product-card featured">
+        <div class="product-tag">🔥 Most popular</div>
+        <h3>Client Onboarding on Autopilot</h3>
+        <p>New client signs up → they get a welcome email, a Notion page is created, and you get notified in Slack. Zero manual steps.</p>
+        <ul class="product-includes">
+          <li>Typeform → Notion + Gmail + Slack</li>
+          <li>Welcome email template included</li>
+          <li>Step-by-step setup guide (PDF)</li>
+          <li>n8n JSON workflow file</li>
+          <li>30-day money-back guarantee</li>
+        </ul>
+        <div class="product-footer">
+          <div><span class="price">€39</span></div>
+          <a href="#" class="btn btn-accent">Get this workflow</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-tag">Coming soon</div>
+        <h3>Lead Follow-Up Engine</h3>
+        <p>Someone fills your contact form → they get a personalised sequence over 5 days, automatically. You close more without doing more.</p>
+        <ul class="product-includes">
+          <li>Contact form → Gmail sequence</li>
+          <li>5-email follow-up templates</li>
+          <li>CRM-ready (Notion / Airtable)</li>
+          <li>Step-by-step setup guide</li>
+        </ul>
+        <div class="product-footer">
+          <div><span class="price" style="color:var(--muted);font-size:1rem">Notify me</span></div>
+          <a href="mailto:hello@flowready.co" class="btn btn-ghost">Join waitlist</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-tag">Coming soon</div>
+        <h3>Weekly Report Builder</h3>
+        <p>Every Monday, your key metrics from Notion, Airtable, or Google Sheets are compiled and sent to you automatically.</p>
+        <ul class="product-includes">
+          <li>Notion / Airtable / Sheets → Email</li>
+          <li>Customisable report template</li>
+          <li>Scheduled, runs every week</li>
+          <li>Step-by-step setup guide</li>
+        </ul>
+        <div class="product-footer">
+          <div><span class="price" style="color:var(--muted);font-size:1rem">Notify me</span></div>
+          <a href="mailto:hello@flowready.co" class="btn btn-ghost">Join waitlist</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Good questions</h2>
+    <p class="section-sub" style="margin-bottom:2rem">If something's still unclear, email hello@flowready.co</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>Do I need to know how to code?</h4>
+        <p>No. If you can copy-paste and follow a numbered list, you can set this up. Every workflow comes with a step-by-step guide written for non-technical people.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do I need a paid n8n plan?</h4>
+        <p>n8n has a free self-hosted option and a free cloud tier that covers most workflows. Paid plans start at $20/mo if you need more executions. All FlowReady workflows are designed to work on the free tier.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if I can't get it working?</h4>
+        <p>Email us. We'll help you get it running. If for any reason you're still not happy within 30 days, we'll refund you — no questions asked.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I customise the workflow after buying?</h4>
+        <p>Yes, completely. You own it. Modify it, extend it, break it and rebuild it — it's yours.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Are prices including VAT?</h4>
+        <p>VAT is calculated at checkout based on your country. All EU VAT is handled automatically — you won't need to do anything.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>One workflow. One afternoon.<br/>Running forever after that.</h2>
+    <p>€39 is less than an hour of a freelancer's time. This one runs 24/7.</p>
+    <a href="#workflows" class="btn btn-accent" style="padding:0.85rem 2rem;font-size:1rem">Get your first workflow →</a>
+  </section>
+
+  <footer>
+    <p>© 2026 FlowReady · Plug-in automations for solopreneurs · <a href="mailto:hello@flowready.co" style="color:#555">hello@flowready.co</a></p>
+  </footer>
+
+</body>
+</html>
